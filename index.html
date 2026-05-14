@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Три категории | Одежда, техника, книги</title>
+  <meta name="description" content="Интернет-магазин с одеждой, техникой и книгами. Фильтры, корзина, тёмная тема.">
+  
+  <!-- Google Fonts & иконки -->
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+</head>
+<body>
+<header>
+  <div class="container header-flex">
+    <div class="logo">🛍️ TriStore</div>
+    <nav>
+      <a href="#">Главная</a>
+      <a href="#catalog">Каталог</a>
+      <a href="#reviews">Отзывы</a>
+      <a href="#contact">Связь</a>
+      <div class="cart-icon" id="cartIcon">
+        🛒 <span class="cart-count" id="cartCount">0</span>
+      </div>
+      <button class="theme-toggle" id="themeToggle">🌙 Тёмная</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="container">
+    <section class="hero">
+      <h1>Одежда · Техника · Книги</h1>
+      <p>Всё в одном месте со скидками до 30%</p>
+      <a href="#catalog" class="btn">В каталог →</a>
+    </section>
+
+    <section class="features">
+      <div class="feature"><i class="fas fa-truck"></i><h3>Быстрая доставка</h3></div>
+      <div class="feature"><i class="fas fa-undo-alt"></i><h3>Возврат 30 дней</h3></div>
+      <div class="feature"><i class="fas fa-shield-alt"></i><h3>Гарантия</h3></div>
+    </section>
+
+    <section id="catalog">
+      <h2>🔥 Каталог</h2>
+      <div class="filters" id="filterContainer">
+        <button class="filter-btn active" data-filter="all">Все</button>
+        <button class="filter-btn" data-filter="clothes">👕 Одежда</button>
+        <button class="filter-btn" data-filter="electronics">💻 Техника</button>
+        <button class="filter-btn" data-filter="books">📚 Книги</button>
+      </div>
+      <div class="catalog-grid" id="catalogGrid"></div>
+    </section>
+
+    <section id="reviews">
+      <h2>⭐ Отзывы</h2>
+      <div class="reviews-grid" id="reviewsGrid"></div>
+      <div class="review-form-area">
+        <h3>Оставить отзыв</h3>
+        <form id="reviewForm">
+          <input type="text" id="reviewName" placeholder="Ваше имя" required>
+          <select id="reviewRating" required>
+            <option value="5">★★★★★</option><option value="4">★★★★☆</option>
+            <option value="3">★★★☆☆</option><option value="2">★★☆☆☆</option><option value="1">★☆☆☆☆</option>
+          </select>
+          <textarea rows="2" id="reviewText" placeholder="Ваш отзыв..." required></textarea>
+          <button type="submit" class="btn">Отправить</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>📩 Форма связи</h2>
+      <form class="contact-form" id="contactForm">
+        <div class="form-group"><input type="email" id="contactEmail" placeholder="Email" required></div>
+        <div class="form-group"><input type="tel" id="contactPhone" placeholder="Телефон"></div>
+        <div class="form-group"><textarea rows="3" id="contactMsg" placeholder="Сообщение..." required></textarea></div>
+        <button class="btn">Отправить сообщение</button>
+      </form>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="socials">
+      <i class="fab fa-telegram"></i>
+      <i class="fab fa-vk"></i>
+      <i class="fab fa-github"></i>
+    </div>
+    <p>© 2026 TriStore — одежда, техника, книги</p>
+  </div>
+</footer>
+    <script>
+        // ---------- DATA ----------
+  const products = [
+    { id: 1, name: "Худи Oversize", price: 3990, category: "clothes", image: "https://placehold.co/400x300/3b82f6/white?text=Худи", rating: 4.5 },
+    { id: 2, name: "Футболка Graphic", price: 1290, category: "clothes", image: "https://placehold.co/400x300/ef4444/white?text=Футболка", rating: 4.2 },
+    { id: 3, name: "Ноутбук WorkMate", price: 52990, category: "electronics", image: "https://placehold.co/400x300/10b981/white?text=Ноутбук", rating: 4.8 },
+    { id: 4, name: "Наушники SoundPeak", price: 3490, category: "electronics", image: "https://placehold.co/400x300/f59e0b/white?text=Наушники", rating: 4.4 },
+    { id: 5, name: "Мастер и Маргарита", price: 650, category: "books", image: "https://placehold.co/400x300/8b5cf6/white?text=Булгаков", rating: 5.0 },
+    { id: 6, name: "JavaScript: the good parts", price: 1250, category: "books", image: "https://placehold.co/400x300/ec4899/white?text=JS+книга", rating: 4.9 }
+  ];
+
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+  let reviews = JSON.parse(localStorage.getItem("reviews")) || [
+    { name: "Анна", rating: 5, text: "Заказывала худи – отличное качество!", date: "2026-05-10" },
+    { name: "Иван", rating: 4, text: "Техника пришла быстро, доволен", date: "2026-05-09" }
+  ];
+
+  // helpers
+  function saveCart() { localStorage.setItem("cart", JSON.stringify(cart)); updateCartUI(); }
+  function updateCartUI() { 
+    const total = cart.reduce((sum, i) => sum + i.quantity, 0);
+    document.getElementById("cartCount").innerText = total;
+  }
+  function saveReviews() { localStorage.setItem("reviews", JSON.stringify(reviews)); renderReviews(); }
+
+  // render catalog
+  function renderCatalog(category = "all") {
+    const grid = document.getElementById("catalogGrid");
+    let filtered = category === "all" ? products : products.filter(p => p.category === category);
+    if(!filtered.length) { grid.innerHTML = "<p>😕 Товаров нет</p>"; return; }
+    grid.innerHTML = filtered.map(p => `
+      <div class="product-card">
+        <img src="${p.image}" alt="${p.name}">
+        <h3>${p.name}</h3>
+        <div class="rating">${"★".repeat(Math.floor(p.rating))}${"☆".repeat(5-Math.floor(p.rating))}</div>
+        <div class="price">${p.price.toLocaleString()} ₽</div>
+        <button class="btn add-cart" data-id="${p.id}" data-name="${p.name}" data-price="${p.price}">В корзину</button>
+      </div>
+    `).join("");
+    document.querySelectorAll(".add-cart").forEach(btn => btn.addEventListener("click", (e) => {
+      let id = +btn.dataset.id, name = btn.dataset.name, price = +btn.dataset.price;
+      let existing = cart.find(i => i.id === id);
+      if(existing) existing.quantity++;
+      else cart.push({ id, name, price, quantity: 1 });
+      saveCart();
+      alert(`✅ ${name} в корзине`);
+    }));
+  }
+
+  // reviews render
+  function renderReviews() {
+    const container = document.getElementById("reviewsGrid");
+    if(!reviews.length) { container.innerHTML = "<p>Пока отзывов нет. Будьте первым!</p>"; return; }
+    container.innerHTML = reviews.map(r => `
+      <div class="review-card">
+        <strong>${escapeHtml(r.name)}</strong> 
+        <div class="rating">${"★".repeat(r.rating)}${"☆".repeat(5-r.rating)}</div>
+        <p>${escapeHtml(r.text)}</p>
+        <small>${r.date}</small>
+      </div>
+    `).join("");
+  }
+  function escapeHtml(str) { return str.replace(/[&<>]/g, function(m){if(m==='&') return '&amp;'; if(m==='<') return '&lt;'; if(m==='>') return '&gt;'; return m;}); }
+
+  // filters + active
+  function initFilters() {
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderCatalog(btn.dataset.filter);
+      });
+    });
+  }
+
+  // theme + modal-like simple
+  const themeToggle = document.getElementById("themeToggle");
+  themeToggle.addEventListener("click", () => {
+    document.body.classList.toggle("dark");
+    localStorage.setItem("theme", document.body.classList.contains("dark") ? "dark" : "light");
+    themeToggle.innerText = document.body.classList.contains("dark") ? "☀️ Светлая" : "🌙 Тёмная";
+  });
+  if(localStorage.getItem("theme") === "dark") document.body.classList.add("dark");
+
+  // forms
+  document.getElementById("reviewForm")?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    let name = document.getElementById("reviewName").value.trim();
+    let rating = +document.getElementById("reviewRating").value;
+    let text = document.getElementById("reviewText").value.trim();
+    if(!name || !text) return alert("Заполните имя и отзыв");
+    reviews.unshift({ name, rating, text, date: new Date().toLocaleDateString() });
+    saveReviews();
+    e.target.reset();
+    alert("Спасибо за отзыв!");
+  });
+
+  document.getElementById("contactForm")?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    let email = document.getElementById("contactEmail").value;
+    if(!email) return alert("Укажите email");
+    alert(`Сообщение отправлено! Мы свяжемся с вами (${email})`);
+    e.target.reset();
+  });
+
+  // init all
+  renderCatalog("all");
+  renderReviews();
+  updateCartUI();
+  initFilters();
+    </script>
+</body>
+</html>
